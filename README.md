@@ -14,6 +14,7 @@ Para testar no computador, sirva a pasta por um servidor local. Service Workers 
 ## Arquivos
 - `index.html`: interface mobile.
 - `app.js`: funcionalidades e armazenamento local.
+- A aba **Dicas** reúne recomendações práticas para Android, e-mail, WhatsApp, Instagram, Discord e resposta a ameaças.
 - `manifest.webmanifest`: configuração instalável.
 - `sw.js`: cache offline.
 - `icons/icon.svg`: ícone do app.
@@ -32,7 +33,8 @@ Para testar no computador, sirva a pasta por um servidor local. Service Workers 
 3. Gere um exemplo; os campos devem estar identificados como fictícios.
 4. Analise um endereço sem HTTPS e confira o aviso.
 5. Registre uma ocorrência e exporte o JSON.
-6. Instale o PWA em HTTPS e teste a abertura offline após o primeiro carregamento.
+6. Abra a aba Dicas e confira os links oficiais.
+7. Instale o PWA em HTTPS e teste a abertura offline após o primeiro carregamento.
 
 ## Observação
 Este pacote contém o código-fonte do aplicativo web instalável. Não é um APK Android nativo.

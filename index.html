@@ -7,7 +7,7 @@
 <meta name="description" content="Painel local de privacidade e proteção contra exposição de dados.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
-<title>GHOSTSHIELD 2.0</title>
+<title>GHOSTSHIELD 2.1</title>
 <style>
 :root{color-scheme:dark;--bg:#050a12;--panel:#0a1422;--panel2:#0c1c2d;--line:#16405e;--cyan:#00d9ff;--blue:#168bff;--muted:#91abc0;--text:#eaf7ff;--warn:#ffbd58;--red:#ff647c}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#10304d 0,#050a12 54%);font:15px/1.5 system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:var(--text);min-height:100vh}
@@ -35,7 +35,7 @@ textarea{min-height:90px;resize:vertical}
 .checkrow{display:flex;align-items:flex-start;gap:10px;padding:12px 2px;border-bottom:1px solid #142f44}
 .checkrow input{width:18px;height:18px;accent-color:#00cfff;margin:2px 0 0}
 .checkrow span{font-size:13px}
-.nav{position:fixed;z-index:5;bottom:0;left:0;right:0;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:#050b13ed;backdrop-filter:blur(14px);border-top:1px solid #16405e;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;max-width:760px;margin:auto}
+.nav{position:fixed;z-index:5;bottom:0;left:0;right:0;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:#050b13ed;backdrop-filter:blur(14px);border-top:1px solid #16405e;display:grid;grid-template-columns:repeat(6,1fr);gap:3px;max-width:760px;margin:auto}
 .nav button{background:transparent;border:0;border-radius:10px;padding:7px 2px;color:#86a4bb;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px}
 .nav button b{font-size:18px;font-weight:500}.nav button.active{background:#082a40;color:#6ceaff}
 .item{padding:12px 0;border-bottom:1px solid #142f44}.item strong{display:block;font-size:13px}.item p{margin:4px 0 0;font-size:12px;color:var(--muted)}
@@ -47,7 +47,7 @@ textarea{min-height:90px;resize:vertical}
 </head>
 <body>
 <div class="app">
-<header><div><div class="brand">GHOSTSHIELD</div><div class="subtitle">PERSONAL PRIVACY SYSTEM · 2.0</div></div><span class="status">● LOCAL MODE</span></header>
+<header><div><div class="brand">GHOSTSHIELD</div><div class="subtitle">PERSONAL PRIVACY SYSTEM · 2.1</div></div><span class="status">● LOCAL MODE</span></header>
 
 <section class="page active" id="home">
   <div class="hero">
@@ -109,6 +109,36 @@ textarea{min-height:90px;resize:vertical}
   <p class="muted tiny">O GhostShield 2.0 não pede cadastro, não envia seus registros a um servidor e não solicita permissões do aparelho. Os dados são guardados no armazenamento local do navegador. Se limpar os dados do navegador, eles podem ser perdidos.</p>
   <div class="actions"><button class="btn danger" id="eraseAll">Apagar todos os dados locais</button></div>
 </section>
+
+<section class="page" id="tips">
+  <h1>Recomendações extras</h1>
+  <p class="muted tiny">Medidas práticas para dificultar golpes, invasões de contas e exposição de informações.</p>
+  <div class="notice red"><strong>Prioridade máxima:</strong> proteja primeiro seu e-mail principal, suas contas de mensagens e o chip do celular. Quem controla seu e-mail pode tentar recuperar outras contas.</div>
+  <h2>Faça hoje — em 15 minutos</h2>
+  <div class="item"><strong>1. Ative autenticação em dois fatores</strong><p>Prefira aplicativo autenticador ou chave de acesso (passkey), quando disponível. SMS é melhor que nenhuma proteção, mas pode ser mais vulnerável a golpes envolvendo o número.</p></div>
+  <div class="item"><strong>2. Crie senhas únicas</strong><p>Use uma senha longa e diferente em cada serviço. Um gerenciador de senhas confiável ajuda a não repetir senhas. Nunca envie senha ou código de confirmação para alguém.</p></div>
+  <div class="item"><strong>3. Revise sessões abertas</strong><p>Saia de aparelhos que não reconhece, encerre sessões antigas e confira e-mails/telefones de recuperação.</p></div>
+  <div class="item"><strong>4. Proteja o chip</strong><p>Coloque PIN no chip se souber configurá-lo com segurança e pergunte à operadora sobre bloqueio de portabilidade ou proteção contra troca indevida de SIM. Não tente PINs aleatórios: isso pode bloquear o chip.</p></div>
+  <div class="item"><strong>5. Atualize o aparelho</strong><p>Instale atualizações do Android e dos aplicativos pela loja oficial. Use bloqueio de tela forte e oculte o conteúdo de notificações na tela bloqueada.</p></div>
+  <h2>Redes sociais e mensageiros</h2>
+  <div class="item"><strong>WhatsApp</strong><p>Revise Privacidade: foto, recado, visto por último, status, grupos e chamadas. Ative confirmação em duas etapas e e-mail de recuperação. Nunca compartilhe o código recebido por SMS.</p></div>
+  <div class="item"><strong>Instagram e outras redes</strong><p>Deixe a conta privada se fizer sentido, revise seguidores, menções, marcações, mensagens e sessões conectadas. Evite publicar escola, uniforme, endereço, placas, localização em tempo real ou horários da rotina.</p></div>
+  <div class="item"><strong>Discord e comunidades</strong><p>Limite mensagens diretas de desconhecidos, pedidos de amizade e convites. Não abra arquivos ou links enviados por contas suspeitas e ative 2FA.</p></div>
+  <h2>Reduza pistas que juntam sua identidade</h2>
+  <div class="item"><strong>Não reutilize o mesmo nome de usuário</strong><p>Se o mesmo apelido aparece em muitos sites, fica mais fácil relacionar perfis. Use nomes diferentes e evite colocar data de nascimento no usuário.</p></div>
+  <div class="item"><strong>Cuide das fotos</strong><p>Antes de publicar, confira se aparecem uniforme, fachada, rua, documentos, telas ou localização. Desative a localização da câmera se não precisar dela.</p></div>
+  <div class="item"><strong>Desconfie de testes e cadastros</strong><p>Não informe telefone, e-mail, data de nascimento ou código em sites desconhecidos que prometem descobrir quem pesquisou seus dados ou “limpar” seu nome da internet.</p></div>
+  <h2>Se alguém ameaçar expor seus dados</h2>
+  <div class="notice warn">Não pague, não envie mais informações e não tente invadir ou rastrear a pessoa. Guarde capturas de tela com usuário, data e contexto; denuncie o perfil/conteúdo na plataforma e peça ajuda a um adulto de confiança.</div>
+  <div class="item"><strong>Seus próximos passos</strong><p>1) Proteja o e-mail e as contas. 2) Avise um adulto de confiança. 3) Faça denúncia na plataforma. 4) Se houver ameaça concreta ou risco imediato, procure as autoridades locais com um responsável.</p></div>
+  <h2>Fontes úteis</h2>
+  <div class="item"><strong>SaferNet Brasil</strong><p>Orientações e canal de denúncia sobre crimes e violações na internet: <a href="https://www.safernet.org.br/" target="_blank" rel="noopener noreferrer">safernet.org.br</a></p></div>
+  <div class="item"><strong>Google — Segurança da Conta</strong><p>Revise proteção, dispositivos e atividades: <a href="https://myaccount.google.com/security" target="_blank" rel="noopener noreferrer">myaccount.google.com/security</a></p></div>
+  <div class="item"><strong>Instagram — Central de Ajuda</strong><p>Configurações e segurança da conta: <a href="https://help.instagram.com/" target="_blank" rel="noopener noreferrer">help.instagram.com</a></p></div>
+  <div class="item"><strong>WhatsApp — Central de Ajuda</strong><p>Privacidade e proteção da conta: <a href="https://faq.whatsapp.com/" target="_blank" rel="noopener noreferrer">faq.whatsapp.com</a></p></div>
+  <div class="item"><strong>Discord — Centro de Segurança</strong><p>Segurança, privacidade e denúncias: <a href="https://discord.com/safety" target="_blank" rel="noopener noreferrer">discord.com/safety</a></p></div>
+  <p class="muted tiny">Atenção: nenhum aplicativo consegue garantir proteção total ou impedir que alguém tente descobrir informações por fontes externas. O objetivo é diminuir o que fica público e dificultar o acesso às suas contas.</p>
+</section>
 </div>
 
 <nav class="nav" aria-label="Navegação principal">
@@ -116,7 +146,8 @@ textarea{min-height:90px;resize:vertical}
 <button data-page="check"><b>✓</b>Checklist</button>
 <button data-page="links"><b>⌕</b>Links</button>
 <button data-page="incidents"><b>▤</b>Registros</button>
-<button data-page="guide"><b>⚙</b>Proteção</button>
+<button data-page="guide"><b>⚙</b>Guia</button>
+<button data-page="tips"><b>✚</b>Dicas</button>
 </nav>
 <script src="app.js"></script>
 </body></html>

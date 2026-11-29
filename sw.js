@@ -1,4 +1,4 @@
-const CACHE="ghostshield-v2.0.1";
+const CACHE="ghostshield-v2.1.0";
 const FILES=["./","./index.html","./app.js","./manifest.webmanifest","./icons/icon.svg"];
 self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES))));
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k))))));
