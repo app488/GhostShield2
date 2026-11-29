@@ -12,7 +12,13 @@ const checks=[
 "Revisei permissões de aplicativos e localização.",
 "Ativei proteções disponíveis na conta da operadora.",
 "Revisei quem pode ver minhas publicações e stories.",
-"Tenho um método seguro de recuperação das minhas contas."
+"Tenho um método seguro de recuperação das minhas contas.",
+"Ativei 2FA ou passkeys nas contas mais importantes.",
+"Revisei mensagens diretas, menções e marcações nas redes.",
+"Desativei localização da câmera quando não preciso dela.",
+"Ativei bloqueio de tela e ocultação de notificações sensíveis.",
+"Não reutilizo o mesmo nome de usuário em todos os serviços.",
+"Sei como denunciar e pedir ajuda se houver ameaça."
 ];
 function renderChecks(){const state=read("checks",[]),box=$("checklist");box.replaceChildren();checks.forEach((label,i)=>{const row=document.createElement("label");row.className="checkrow";const cb=document.createElement("input");cb.type="checkbox";cb.checked=!!state[i];cb.addEventListener("change",()=>{state[i]=cb.checked;write("checks",state);refresh()});const text=document.createElement("span");text.textContent=label;row.append(cb,text);box.append(row)})}
 function refresh(){const state=read("checks",[]),done=state.filter(Boolean).length,pct=Math.round(done/checks.length*100);$("progressNum").textContent=pct+"%";$("progressBar").style.width=pct+"%";$("incidentNum").textContent=read("incidents",[]).length}
