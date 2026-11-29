@@ -1,0 +1,19 @@
+{
+  "name": "GHOSTSHIELD 2.0 — Proteção de Privacidade",
+  "short_name": "GHOSTSHIELD",
+  "description": "Painel local de privacidade e proteção contra exposição de dados.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#050a12",
+  "theme_color": "#050a12",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050a12">
+<meta name="description" content="Painel local de privacidade e proteção contra exposição de dados.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<title>GHOSTSHIELD 2.0</title>
+<style>
+:root{color-scheme:dark;--bg:#050a12;--panel:#0a1422;--panel2:#0c1c2d;--line:#16405e;--cyan:#00d9ff;--blue:#168bff;--muted:#91abc0;--text:#eaf7ff;--warn:#ffbd58;--red:#ff647c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#10304d 0,#050a12 54%);font:15px/1.5 system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:var(--text);min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.app{max-width:760px;margin:auto;min-height:100vh;padding:env(safe-area-inset-top) 15px calc(90px + env(safe-area-inset-bottom))}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 2px 16px;border-bottom:1px solid var(--line)}
+.brand{font-size:23px;font-weight:950;letter-spacing:.14em;color:var(--cyan);text-shadow:0 0 18px #00d9ff33}.subtitle{font-size:10px;letter-spacing:.15em;color:#8db3ce}
+.status{border:1px solid #17628a;border-radius:30px;padding:5px 9px;color:#80eaff;font-size:10px;white-space:nowrap}
+.page{display:none;padding-top:18px}.page.active{display:block}
+h1{font-size:23px;margin:0 0 5px}h2{font-size:17px;color:#9cefff;margin:0 0 12px}h3{font-size:14px;margin:16px 0 7px;color:#d7f5ff}
+.muted{color:var(--muted)}.tiny{font-size:12px}.hero{padding:18px;border:1px solid #12628c;border-radius:18px;background:linear-gradient(135deg,#0b2740,#071321 72%);box-shadow:0 0 25px #00bfff12}
+.hero-row{display:flex;align-items:center;gap:14px}.shield{width:55px;height:55px;display:grid;place-items:center;border-radius:16px;background:#07334d;border:1px solid #087da9;font-size:29px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:13px 0}
+.card{background:linear-gradient(145deg,#0c1c2b,#08121e);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}
+.stat-num{font-size:25px;font-weight:850;color:var(--cyan)}.stat-label{font-size:11px;color:var(--muted)}
+.progress{height:7px;background:#132b3e;border-radius:9px;overflow:hidden;margin:9px 0}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#087bff,#00e5ff);border-radius:9px}
+.notice{border-left:3px solid var(--cyan);padding:11px 12px;background:#071d2c;border-radius:9px;color:#c8eafa;margin:12px 0;font-size:13px}.notice.warn{border-color:var(--warn)}.notice.red{border-color:var(--red)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{border:1px solid var(--line);border-radius:10px;background:#0b1c2c;color:var(--text);padding:10px 13px;font-weight:650}
+.btn.primary{background:linear-gradient(100deg,#075b9b,#087f9c);border-color:#00bfe8}.btn.danger{border-color:#713747;color:#ffb5c0}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+label.field{display:block;margin:12px 0 5px;color:#c8e0ef;font-size:13px}
+input,textarea,select{width:100%;background:#050e18;color:var(--text);border:1px solid #23465f;border-radius:9px;padding:11px}
+textarea{min-height:90px;resize:vertical}
+.checkrow{display:flex;align-items:flex-start;gap:10px;padding:12px 2px;border-bottom:1px solid #142f44}
+.checkrow input{width:18px;height:18px;accent-color:#00cfff;margin:2px 0 0}
+.checkrow span{font-size:13px}
+.nav{position:fixed;z-index:5;bottom:0;left:0;right:0;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:#050b13ed;backdrop-filter:blur(14px);border-top:1px solid #16405e;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;max-width:760px;margin:auto}
+.nav button{background:transparent;border:0;border-radius:10px;padding:7px 2px;color:#86a4bb;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.nav button b{font-size:18px;font-weight:500}.nav button.active{background:#082a40;color:#6ceaff}
+.item{padding:12px 0;border-bottom:1px solid #142f44}.item strong{display:block;font-size:13px}.item p{margin:4px 0 0;font-size:12px;color:var(--muted)}
+.fake{white-space:pre-wrap;overflow-wrap:anywhere;background:#040d16;border:1px dashed #14749b;border-radius:10px;padding:14px;font:12px/1.7 ui-monospace,monospace;color:#a9eaff}
+.tag{display:inline-block;border:1px solid #17628a;border-radius:30px;padding:3px 8px;font-size:10px;color:#86eaff}
+.bottom-space{height:10px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.nav{border:1px solid #16405e;border-radius:16px;bottom:12px}.app{padding-bottom:115px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div><div class="brand">GHOSTSHIELD</div><div class="subtitle">PERSONAL PRIVACY SYSTEM · 2.0</div></div><span class="status">● LOCAL MODE</span></header>
+
+<section class="page active" id="home">
+  <div class="hero">
+    <div class="hero-row"><div class="shield">🛡️</div><div><span class="tag">PRIVACY DASHBOARD</span><h1 style="margin-top:6px">Sua privacidade, em foco.</h1><div class="muted tiny">Ferramentas locais para reduzir sua exposição digital.</div></div></div>
+    <div class="notice warn">Este aplicativo não consegue detectar quem consulta seu número nem substituir seus dados em sistemas de terceiros. Ele ajuda você a reduzir exposição e organizar sua proteção.</div>
+  </div>
+  <div class="grid">
+    <div class="card"><div class="stat-num" id="progressNum">0%</div><div class="stat-label">CHECKLIST CONCLUÍDO</div><div class="progress"><span id="progressBar"></span></div></div>
+    <div class="card"><div class="stat-num" id="incidentNum">0</div><div class="stat-label">OCORRÊNCIAS REGISTRADAS</div></div>
+    <div class="card"><div class="stat-num">OFFLINE</div><div class="stat-label">DADOS SALVOS NO APARELHO</div></div>
+  </div>
+  <h2>Acesso rápido</h2>
+  <div class="grid">
+    <button class="card" data-go="check">☑️<br><strong>Checklist</strong><div class="muted tiny">Revisar proteções</div></button>
+    <button class="card" data-go="links">🔎<br><strong>Links suspeitos</strong><div class="muted tiny">Análise básica</div></button>
+    <button class="card" data-go="incidents">📋<br><strong>Ocorrências</strong><div class="muted tiny">Registrar incidente</div></button>
+    <button class="card" data-go="fake">🧪<br><strong>Dados de teste</strong><div class="muted tiny">Placeholders fictícios</div></button>
+  </div>
+</section>
+
+<section class="page" id="check">
+  <h1>Checklist de proteção</h1><p class="muted tiny">Marque somente as medidas que você realmente concluiu.</p>
+  <div id="checklist"></div>
+  <div class="notice">Dica: comece pelo e-mail principal e pela autenticação em dois fatores. Não compartilhe senhas ou códigos de verificação com ninguém.</div>
+</section>
+
+<section class="page" id="fake">
+  <h1>Gerador de dados de teste</h1><p class="muted tiny">Placeholders claramente fictícios para testar formulários e protótipos. Não servem para enganar pessoas, criar cadastros falsos ou se passar por alguém.</p>
+  <div class="fake" id="fakeOutput">Toque em “Gerar exemplo” para criar dados de demonstração.</div>
+  <div class="actions"><button class="btn primary" id="generateFake">Gerar exemplo</button><button class="btn" id="copyFake">Copiar</button></div>
+</section>
+
+<section class="page" id="links">
+  <h1>Analisador básico de links</h1><p class="muted tiny">A análise é feita no próprio aparelho. O app não abre o endereço nem consulta serviços externos.</p>
+  <label class="field" for="urlInput">Cole o endereço para analisar</label><input id="urlInput" type="text" inputmode="url" placeholder="https://exemplo.com">
+  <div class="actions"><button class="btn primary" id="analyzeUrl">Analisar link</button><button class="btn" id="clearUrl">Limpar</button></div>
+  <div id="urlResult" class="notice" style="display:none" aria-live="polite"></div>
+  <div class="notice warn">Nenhum analisador consegue garantir que um link é seguro apenas olhando o endereço. Não informe senhas, códigos ou dados pessoais em páginas recebidas por mensagem.</div>
+</section>
+
+<section class="page" id="incidents">
+  <h1>Registro de ocorrências</h1><p class="muted tiny">Não inclua documentos, endereço, telefone, senhas ou dados íntimos nas descrições.</p>
+  <label class="field" for="kind">Tipo de ocorrência</label><select id="kind"><option>Ameaça de exposição</option><option>Perfil falso / impersonação</option><option>Conta ou contato exposto</option><option>Mensagem suspeita</option><option>Outro</option></select>
+  <label class="field" for="description">Descrição sem dados pessoais</label><textarea id="description" maxlength="500" placeholder="Descreva brevemente o que aconteceu..."></textarea>
+  <div class="actions"><button class="btn primary" id="saveIncident">Salvar registro</button><button class="btn" id="exportIncidents">Exportar JSON</button><button class="btn danger" id="clearIncidents">Apagar registros</button></div>
+  <div id="incidentList"></div>
+</section>
+
+<section class="page" id="guide">
+  <h1>Central de proteção</h1>
+  <h2>Contas e dispositivos</h2>
+  <div class="item"><strong>1. Proteja o e-mail principal</strong><p>Use senha exclusiva, autenticação em dois fatores e revise dispositivos conectados.</p></div>
+  <div class="item"><strong>2. Proteja seu número</strong><p>Limite quem pode encontrar você pelo telefone nos aplicativos. Pergunte à operadora sobre PIN ou bloqueio contra troca indevida de chip, se disponível.</p></div>
+  <div class="item"><strong>3. Reduza informações públicas</strong><p>Revise biografias, fotos, nomes de usuário, escola, localização e rotina que aparecem em perfis públicos.</p></div>
+  <div class="item"><strong>4. Revise permissões</strong><p>Confira quais apps têm acesso a contatos, câmera, microfone e localização. Remova permissões desnecessárias.</p></div>
+  <div class="item"><strong>5. Se alguém ameaçar expor seus dados</strong><p>Não confronte nem tente invadir ou rastrear a pessoa. Guarde provas, denuncie na plataforma e peça ajuda a um adulto de confiança. Se houver risco imediato, procure ajuda das autoridades locais.</p></div>
+  <div class="notice">No Brasil, a ANPD disponibiliza orientações sobre direitos dos titulares e proteção de dados pessoais.</div>
+  <h2>Privacidade do aplicativo</h2>
+  <p class="muted tiny">O GhostShield 2.0 não pede cadastro, não envia seus registros a um servidor e não solicita permissões do aparelho. Os dados são guardados no armazenamento local do navegador. Se limpar os dados do navegador, eles podem ser perdidos.</p>
+  <div class="actions"><button class="btn danger" id="eraseAll">Apagar todos os dados locais</button></div>
+</section>
+</div>
+
+<nav class="nav" aria-label="Navegação principal">
+<button class="active" data-page="home"><b>⌂</b>Painel</button>
+<button data-page="check"><b>✓</b>Checklist</button>
+<button data-page="links"><b>⌕</b>Links</button>
+<button data-page="incidents"><b>▤</b>Registros</button>
+<button data-page="guide"><b>⚙</b>Proteção</button>
+</nav>
+<script src="app.js"></script>
+</body></html>
